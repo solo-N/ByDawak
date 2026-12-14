@@ -240,12 +240,15 @@ object Bills {
     fun unitsFor(medicineId: Long, basePriceCents: Long): List<UnitOption> {
         val out = ArrayList<UnitOption>()
         db.rawQuery(
-            "SELECT name, factor, price_cents FROM medicine_unit WHERE medicine_id = ? ORDER BY level, factor DESC",
+            "SELECT name, name_ar, factor, price_cents FROM medicine_unit WHERE medicine_id = ? ORDER BY level, factor DESC",
             arrayOf(medicineId.toString())
         ).use { c ->
             while (c.moveToNext()) {
-                val price = if (c.getLong(2) > 0) c.getLong(2) else basePriceCents * c.getInt(1)
-                out.add(UnitOption(c.getString(0), c.getInt(1), price))
+                val price = if (c.getLong(3) > 0) c.getLong(3) else basePriceCents * c.getInt(2)
+                // His rule: the chrome is Arabic, so the unit reads Arabic even though the
+                // catalogue stores the English name too.
+                val label = c.getString(1)?.takeIf { it.isNotBlank() } ?: c.getString(0)
+                out.add(UnitOption(label, c.getInt(2), price))
             }
         }
         if (out.isEmpty()) out.add(UnitOption("علبة", 1, basePriceCents))
