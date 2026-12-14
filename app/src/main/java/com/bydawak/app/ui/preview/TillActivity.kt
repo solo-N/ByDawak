@@ -143,7 +143,8 @@ class TillActivity : Activity() {
 
     /** The header reads what the database says about this bill, never a fixed string. */
     private fun renderHeader() {
-        billTitle.text = if (bill.number.isNotEmpty()) "رقم \u200E${bill.number}\u200E"
+        val numbered = bill.number.isNotEmpty() && !bill.number.startsWith(Bills.DRAFT_PREFIX)
+        billTitle.text = if (numbered) "رقم \u200E${bill.number}\u200E"
         else "صيدلية دواء · فرع طنطا"
         count.text = "${bill.lines.size} أصناف"
     }
@@ -189,7 +190,8 @@ class TillActivity : Activity() {
     }
 
     private fun draftLabel(draft: Bill): String =
-        if (draft.number.isNotEmpty()) "فاتورة \u200E${draft.number}\u200E" else "مسودة جديدة"
+        if (draft.number.isNotEmpty() && !draft.number.startsWith(Bills.DRAFT_PREFIX)) "فاتورة \u200E${draft.number}\u200E"
+        else "مسودة جديدة"
 
     private fun renderLines() {
         lines.removeAllViews()

@@ -83,6 +83,9 @@ data class UnitOption(val label: String, val factor: Int, val priceCents: Long)
  */
 object Bills {
 
+    /** Draft numbers are placeholders; a bill is numbered for real when it is saved. */
+    const val DRAFT_PREFIX = "tmp-"
+
     private val db: SQLiteDatabase get() = ByDawakDb.db
 
     fun openDrafts(): List<Bill> {
@@ -100,8 +103,10 @@ object Bills {
     }
 
     fun createDraft(now: Long = System.currentTimeMillis()): Long {
+        // The number column is unique, so a draft carries a placeholder until it is
+        // saved and gets its real number. Two tabs open at once must both exist.
         val values = ContentValues().apply {
-            put("number", "")
+            put("number", DRAFT_PREFIX + now + "-" + System.nanoTime())
             put("created_at", now)
             put("updated_at", now)
             put("status", Bill.STATUS_DRAFT)
@@ -153,7 +158,8 @@ object Bills {
      */
     fun save(bill: Bill, status: String, now: Long = System.currentTimeMillis()): Long = db.inTransaction {
         val id = if (bill.id != 0L) bill.id else createDraft(now)
-        val number = if (bill.number.isNotEmpty()) bill.number else String.format("%05d", id)
+        val number = if (bill.number.isNotEmpty() && !bill.number.startsWith(DRAFT_PREFIX)) bill.number
+        else String.format("%05d", id)
         val values = ContentValues().apply {
             put("number", number)
             put("status", status)
