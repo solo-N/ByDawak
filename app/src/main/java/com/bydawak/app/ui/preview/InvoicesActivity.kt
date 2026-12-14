@@ -54,6 +54,10 @@ class InvoicesActivity : Activity() {
         owedTotal = findViewById(R.id.owed_total)
         search = findViewById(R.id.search)
         chipAll = findViewById(R.id.chip_all)
+        findViewById<View>(R.id.new_bill).setOnClickListener {
+            startActivity(android.content.Intent(this, TillActivity::class.java))
+            finish()
+        }
         chipOpen = findViewById(R.id.chip_open)
         chipOverdue = findViewById(R.id.chip_overdue)
         chipDelivery = findViewById(R.id.chip_delivery)
@@ -88,7 +92,7 @@ class InvoicesActivity : Activity() {
         listOf(chipAll to "all", chipOpen to "open", chipOverdue to "overdue", chipDelivery to "delivery")
             .forEach { (chip, key) ->
                 val on = key == filter
-                chip.setBackgroundResource(if (on) R.drawable.bg_chip_on else R.drawable.bg_chip_off)
+                chip.setBackgroundResource(if (on) R.drawable.bg_chip_solid else R.drawable.bg_chip_line)
                 chip.setTextColor(if (on) 0xFFFFFFFF.toInt() else getColor(R.color.ink))
             }
     }
@@ -122,9 +126,9 @@ class InvoicesActivity : Activity() {
         var owed = 0L
         rows.forEach { row ->
             owed += row.remainingCents
-            val view = inflater.inflate(R.layout.row_till_line, list, false)
+            val view = inflater.inflate(R.layout.row_invoice, list, false)
             val who = row.customerName.ifBlank { if (row.customerPhone.isNotBlank()) row.customerPhone else "بدون اسم" }
-            view.findViewById<TextView>(R.id.name).text = "فاتورة ${row.number} · $who"
+            view.findViewById<TextView>(R.id.who).text = "$who · ${row.number}"
             val when_ = dateFormat.format(Date(row.createdAt))
             val state = when {
                 row.remainingCents == 0L -> "مدفوعة"
@@ -133,11 +137,16 @@ class InvoicesActivity : Activity() {
                 else -> "غير مدفوعة"
             }
             val extra = if (row.deliveryState == Invoices.DELIVERY_PENDING) " · في التوصيل" else ""
-            view.findViewById<TextView>(R.id.sub).text = "$when_ · $state$extra · ${row.lineCount} أصناف"
+            view.findViewById<TextView>(R.id.meta).text = "$when_ · $state$extra · ${row.lineCount} أصناف"
             val amount = view.findViewById<TextView>(R.id.amount)
             amount.text = if (row.remainingCents > 0) "${Money.format(row.remainingCents)} ج.م"
             else "${Money.format(row.totalCents)} ج.م"
-            amount.setTextColor(getColor(if (row.remainingCents > 0) R.color.red else R.color.green))
+            // Colour here is meaning only: red when it is late, quiet grey when it is settled.
+            amount.setTextColor(getColor(when {
+                row.remainingCents == 0L -> R.color.ink_muted
+                row.overdue -> R.color.red
+                else -> R.color.ink
+            }))
             view.setOnClickListener { openBill(row) }
             list.addView(view)
         }

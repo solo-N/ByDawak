@@ -35,4 +35,15 @@
     <!-- DAWAK bill sheet. Placeholder cream until the real template is measured. -->
     <color name="sheet">#FBF8EF</color>
     <color name="sheet_line">#E3DCC8</color>
+
+    <!-- Brand tokens sampled from his mark (ByDawak-copilot-6-new-logo.png):
+         teal #175761 and gold #CC9C6B on cream paper #FCF5EB. -->
+    <color name="teal">#175761</color>
+    <color name="teal_press">#124A52</color>
+    <color name="gold">#CC9C6B</color>
+    <color name="paper">#FCF5EB</color>
+    <color name="surface">#FFFFFF</color>
+    <color name="line">#E7DFD0</color>
+    <color name="line_soft">#EFE8DB</color>
+    <color name="ink_muted">#6A6A6A</color>
 </resources>
