@@ -7,7 +7,7 @@ package com.bydawak.app.data
  */
 object Schema {
 
-    const val VERSION = 4
+    const val VERSION = 5
 
     val V1: List<String> = listOf(
         """
@@ -130,7 +130,29 @@ object Schema {
         "CREATE INDEX idx_invoice_updated ON invoice(updated_at)"
     )
 
-    val MIGRATIONS: Map<Int, List<String>> = mapOf(1 to V1, 2 to V2, 3 to V3, 4 to V4)
+    /**
+     * v5 adds what the invoices list needs: a payment history separate from the
+     * running paid total, a due date so an invoice can go overdue, and where the
+     * delivery stands. Additive only.
+     */
+    val V5: List<String> = listOf(
+        """
+        CREATE TABLE payment (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            invoice_id INTEGER NOT NULL REFERENCES invoice(id) ON DELETE CASCADE,
+            amount_cents INTEGER NOT NULL DEFAULT 0,
+            method TEXT NOT NULL DEFAULT 'cash',
+            note TEXT NOT NULL DEFAULT '',
+            created_at INTEGER NOT NULL
+        )
+        """,
+        "CREATE INDEX idx_payment_invoice ON payment(invoice_id)",
+        "ALTER TABLE invoice ADD COLUMN due_at INTEGER NOT NULL DEFAULT 0",
+        "ALTER TABLE invoice ADD COLUMN delivery_state TEXT NOT NULL DEFAULT 'none'",
+        "CREATE INDEX idx_invoice_due ON invoice(due_at)"
+    )
+
+    val MIGRATIONS: Map<Int, List<String>> = mapOf(1 to V1, 2 to V2, 3 to V3, 4 to V4, 5 to V5)
 
     /** Statements that bring a database from [from] (0 = empty) up to VERSION, in order. */
     fun statementsAfter(from: Int): List<String> {
