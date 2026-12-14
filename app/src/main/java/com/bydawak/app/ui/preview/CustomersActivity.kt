@@ -12,6 +12,7 @@ class CustomersActivity : Activity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_customers)
         NavMark.select(this, "العملاء")
+        NavRouter.wire(this)
         findViewById<TextView>(R.id.summary).text = "4 عملاء عليهم مستحقات  ·  إجمالي 1,460.00 ج.م"
         val lines = findViewById<LinearLayout>(R.id.lines)
         val inflater = LayoutInflater.from(this)

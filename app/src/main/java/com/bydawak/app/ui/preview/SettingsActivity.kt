@@ -10,5 +10,6 @@ class SettingsActivity : Activity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_settings)
         NavMark.select(this, "الإعدادات")
+        NavRouter.wire(this)
     }
 }

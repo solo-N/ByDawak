@@ -12,6 +12,7 @@ class TillActivity : Activity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_till)
         NavMark.select(this, "الفاتورة")
+        NavRouter.wire(this)
         val lines = findViewById<LinearLayout>(R.id.lines)
         val inflater = LayoutInflater.from(this)
         DemoData.tillLines.take(2).forEach { line ->

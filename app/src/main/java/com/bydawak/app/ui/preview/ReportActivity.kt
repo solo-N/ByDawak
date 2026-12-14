@@ -10,5 +10,6 @@ class ReportActivity : Activity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_report)
         NavMark.select(this, "التقارير")
+        NavRouter.wire(this)
     }
 }

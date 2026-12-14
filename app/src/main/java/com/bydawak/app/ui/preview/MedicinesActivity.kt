@@ -13,6 +13,7 @@ class MedicinesActivity : Activity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_medicines)
         NavMark.select(this, "الأدوية")
+        NavRouter.wire(this)
         val lines = findViewById<LinearLayout>(R.id.lines)
         val inflater = LayoutInflater.from(this)
         // Four rows: the measured room above the tab bar. A fifth is sliced by the tab bar.

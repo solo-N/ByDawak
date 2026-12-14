@@ -15,14 +15,17 @@
 
         <activity
             android:name=".ui.FloorActivity"
+            android:exported="false"
+            android:label="@string/app_name" />
+        <activity
+            android:name=".ui.preview.TillActivity"
             android:exported="true"
-            android:label="@string/app_name">
+            android:theme="@style/ScreenTheme">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
-        <activity android:name=".ui.preview.TillActivity" android:exported="false" android:theme="@style/ScreenTheme" />
         <activity android:name=".ui.preview.MedicinesActivity" android:exported="false" android:theme="@style/ScreenTheme" />
         <activity android:name=".ui.preview.InvoiceActivity" android:exported="false" android:theme="@style/ScreenTheme" />
         <activity android:name=".ui.preview.CustomersActivity" android:exported="false" android:theme="@style/ScreenTheme" />

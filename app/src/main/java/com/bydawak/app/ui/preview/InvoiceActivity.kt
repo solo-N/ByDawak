@@ -12,6 +12,12 @@ class InvoiceActivity : Activity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_invoice)
         NavMark.select(this, "الفاتورة")
+        // His ask: an edit button on the preview page that opens the invoice in the new-invoice
+        // page for editing.
+        findViewById<android.view.View>(R.id.edit_button).setOnClickListener {
+            startActivity(android.content.Intent(this, TillActivity::class.java))
+        }
+        NavRouter.wire(this)
         findViewById<TextView>(R.id.number).text = "1042"
         findViewById<TextView>(R.id.customer).text = "أ. محمود السيد"
         findViewById<TextView>(R.id.address).text = "شارع البحر، طنطا، الغربية"
