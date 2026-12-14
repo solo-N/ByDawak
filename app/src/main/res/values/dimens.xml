@@ -5,8 +5,8 @@
     <dimen name="pad">16dp</dimen>
     <dimen name="gap">12dp</dimen>
     <dimen name="row">68dp</dimen>
-    <dimen name="radius_l">20dp</dimen>
-    <dimen name="radius_m">16dp</dimen>
+    <dimen name="radius_l">16dp</dimen>
+    <dimen name="radius_m">14dp</dimen>
     <dimen name="radius_s">8dp</dimen>
     <dimen name="card_pad">14dp</dimen>
     <dimen name="card_gap">10dp</dimen>

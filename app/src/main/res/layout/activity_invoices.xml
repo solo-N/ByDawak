@@ -3,14 +3,14 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:background="@color/paper">
+    android:background="@color/cream">
 
     <!-- One flat teal header. The one hero number on this screen is what the shop is owed. -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:background="@color/teal"
+        android:background="@color/lavender"
         android:paddingStart="20dp"
         android:paddingEnd="20dp"
         android:paddingTop="14dp"
@@ -21,7 +21,7 @@
             android:layout_height="wrap_content"
             android:text="مستحق على العملاء"
             android:textSize="12sp"
-            android:textColor="#BFD3D6" />
+            android:textColor="#FFFFFF" />
 
         <TextView
             android:id="@+id/owed_total"
@@ -39,7 +39,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="2dp"
             android:textSize="12sp"
-            android:textColor="#BFD3D6" />
+            android:textColor="#FFFFFF" />
     </LinearLayout>
 
     <EditText
@@ -77,7 +77,7 @@
             android:paddingEnd="14dp"
             android:gravity="center"
             android:textSize="13sp"
-            android:background="@drawable/bg_chip_solid"
+            android:background="@drawable/bg_chip_on"
             android:textColor="#FFFFFF"
             android:text="الكل" />
 
@@ -122,6 +122,7 @@
     </LinearLayout>
 
     <ScrollView
+android:scrollbars="none"
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1"

@@ -2,9 +2,13 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/nav"
     android:layout_width="match_parent"
-    android:layout_height="64dp"
+    android:layout_height="62dp"
+    android:layout_marginStart="12dp"
+    android:layout_marginEnd="12dp"
+    android:layout_marginBottom="10dp"
     android:orientation="horizontal"
     android:gravity="center"
+    android:elevation="6dp"
     android:background="@drawable/bg_nav">
 
     <LinearLayout style="@style/NavItem" android:orientation="vertical">
