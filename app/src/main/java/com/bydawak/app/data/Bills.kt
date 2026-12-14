@@ -194,7 +194,13 @@ object Bills {
             db.insertOrThrow("invoice_line", null, lv)
         }
         if (bill.customerName.isNotBlank() || bill.customerPhone.isNotBlank()) {
-            rememberCustomer(bill.customerName, bill.customerPhone, bill.customerAddress)
+            // The bill has to point at the customer, or their balance and their bill
+            // list can never be read back from the bill side.
+            val customerId = rememberCustomer(bill.customerName, bill.customerPhone, bill.customerAddress)
+            if (customerId > 0) {
+                db.update("invoice", ContentValues().apply { put("customer_id", customerId) },
+                    "id = ?", arrayOf(id.toString()))
+            }
         }
         id
     }
@@ -246,7 +252,7 @@ object Bills {
         return out
     }
 
-    private fun rememberCustomer(name: String, phone: String, address: String) {
+    private fun rememberCustomer(name: String, phone: String, address: String): Long {
         if (phone.isNotBlank()) {
             db.rawQuery("SELECT id FROM customer WHERE phone = ? LIMIT 1", arrayOf(phone)).use { c ->
                 if (c.moveToFirst()) {
@@ -255,12 +261,12 @@ object Bills {
                         if (address.isNotBlank()) put("note", address)
                     }
                     if (values.size() > 0) db.update("customer", values, "id = ?", arrayOf(c.getLong(0).toString()))
-                    return
+                    return c.getLong(0)
                 }
             }
         } else {
             db.rawQuery("SELECT id FROM customer WHERE name = ? COLLATE NOCASE LIMIT 1", arrayOf(name)).use { c ->
-                if (c.moveToFirst()) return
+                if (c.moveToFirst()) return c.getLong(0)
             }
         }
         val values = ContentValues().apply {
@@ -269,7 +275,7 @@ object Bills {
             put("note", address)
             put("created_at", System.currentTimeMillis())
         }
-        db.insert("customer", null, values)
+        return db.insert("customer", null, values)
     }
 
     private fun readHeader(c: Cursor): Bill = Bill(
