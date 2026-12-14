@@ -3,7 +3,7 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:layout_marginBottom="@dimen/card_gap"
-    android:minHeight="72dp"
+    android:minHeight="62dp"
     android:orientation="horizontal"
     android:gravity="center_vertical"
     android:background="@drawable/bg_card_inner"
@@ -22,7 +22,7 @@
             style="@style/Body"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:maxLines="1"
+            android:maxLines="2"
             android:ellipsize="end"
             android:textStyle="bold" />
 

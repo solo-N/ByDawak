@@ -7,7 +7,7 @@ package com.bydawak.app.data
  */
 object Schema {
 
-    const val VERSION = 3
+    const val VERSION = 4
 
     val V1: List<String> = listOf(
         """
@@ -108,7 +108,29 @@ object Schema {
         "ALTER TABLE medicine ADD COLUMN price_flag TEXT NOT NULL DEFAULT ''"
     )
 
-    val MIGRATIONS: Map<Int, List<String>> = mapOf(1 to V1, 2 to V2, 3 to V3)
+    /**
+     * v4 makes a bill a real bill: who it is for, what was delivered and taxed,
+     * what was paid and how, and a line that knows which unit was sold and what
+     * was knocked off it. Drafts live in the same table as saved bills, so an
+     * open tab is the same row the till later saves.
+     */
+    val V4: List<String> = listOf(
+        "ALTER TABLE invoice ADD COLUMN customer_name TEXT NOT NULL DEFAULT ''",
+        "ALTER TABLE invoice ADD COLUMN customer_phone TEXT NOT NULL DEFAULT ''",
+        "ALTER TABLE invoice ADD COLUMN customer_address TEXT NOT NULL DEFAULT ''",
+        "ALTER TABLE invoice ADD COLUMN delivery_cents INTEGER NOT NULL DEFAULT 0",
+        "ALTER TABLE invoice ADD COLUMN tax_cents INTEGER NOT NULL DEFAULT 0",
+        "ALTER TABLE invoice ADD COLUMN payment_method TEXT NOT NULL DEFAULT 'cash'",
+        "ALTER TABLE invoice ADD COLUMN note TEXT NOT NULL DEFAULT ''",
+        "ALTER TABLE invoice ADD COLUMN updated_at INTEGER NOT NULL DEFAULT 0",
+        "ALTER TABLE invoice_line ADD COLUMN unit_label TEXT NOT NULL DEFAULT 'علبة'",
+        "ALTER TABLE invoice_line ADD COLUMN unit_factor INTEGER NOT NULL DEFAULT 1",
+        "ALTER TABLE invoice_line ADD COLUMN discount_cents INTEGER NOT NULL DEFAULT 0",
+        "CREATE INDEX idx_invoice_status ON invoice(status)",
+        "CREATE INDEX idx_invoice_updated ON invoice(updated_at)"
+    )
+
+    val MIGRATIONS: Map<Int, List<String>> = mapOf(1 to V1, 2 to V2, 3 to V3, 4 to V4)
 
     /** Statements that bring a database from [from] (0 = empty) up to VERSION, in order. */
     fun statementsAfter(from: Int): List<String> {

@@ -10,6 +10,10 @@ import com.bydawak.app.ui.preview.InvoiceActivity
 import com.bydawak.app.ui.preview.MedicinesActivity
 import com.bydawak.app.ui.preview.ReportActivity
 import com.bydawak.app.ui.preview.SettingsActivity
+import com.bydawak.app.data.Bill
+import com.bydawak.app.data.BillLine
+import com.bydawak.app.data.Bills
+import com.bydawak.app.data.ByDawakDb
 import com.bydawak.app.ui.preview.TillActivity
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -32,12 +36,39 @@ class PreviewRenderTest {
 
     @Test
     fun rendersEveryScreenAt360dp() {
+        seedOneBill()
         render(TillActivity::class.java, "board-1-till")
         render(MedicinesActivity::class.java, "board-2-medicines")
         render(InvoiceActivity::class.java, "board-3-invoice")
         render(CustomersActivity::class.java, "board-4-customers")
         render(ReportActivity::class.java, "board-5-report")
         render(SettingsActivity::class.java, "board-6-settings")
+    }
+
+    /**
+     * A real draft bill, written through the same repository the till uses, so the
+     * board shows what the app draws from the database and not a drawing of it.
+     */
+    private fun seedOneBill() {
+        val app = org.robolectric.RuntimeEnvironment.getApplication()
+        ByDawakDb.open(app)
+        if (Bills.openDrafts().isNotEmpty()) return
+        val id = Bills.createDraft()
+        val draft = Bills.load(id) ?: return
+        Bills.save(
+            draft.copy(
+                customerName = "أ. محمود السيد",
+                customerPhone = "+20 100 123 4567",
+                customerAddress = "شارع البحر، طنطا، الغربية",
+                deliveryCents = 2500,
+                taxCents = 500,
+                lines = listOf(
+                    BillLine(name = "PANADOL EXTRA 24 F.C. TABS", unitLabel = "علبة", qty = 2, unitPriceCents = 5400),
+                    BillLine(name = "CONCOR 5 MG 30 F.C. TABS", unitLabel = "علبة", qty = 1, unitPriceCents = 7200, discountCents = 500)
+                )
+            ),
+            Bill.STATUS_DRAFT
+        )
     }
 
     private fun render(screen: Class<out Activity>, name: String) {

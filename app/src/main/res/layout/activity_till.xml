@@ -13,8 +13,8 @@
         android:background="@drawable/bg_header"
         android:paddingStart="18dp"
         android:paddingEnd="18dp"
-        android:paddingTop="10dp"
-        android:paddingBottom="12dp">
+        android:paddingTop="8dp"
+        android:paddingBottom="10dp">
 
         <LinearLayout
             android:layout_width="0dp"
@@ -26,103 +26,152 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="فاتورة جديدة"
-                android:textSize="22sp"
+                android:textSize="21sp"
                 android:textStyle="bold"
                 android:textColor="@color/on_dark" />
 
             <TextView
+                android:id="@+id/bill_title"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="2dp"
                 android:text="صيدلية دواء · فرع طنطا"
-                android:textSize="13sp"
+                android:textSize="12sp"
                 android:textColor="@color/on_dark_soft" />
         </LinearLayout>
 
         <TextView
+            android:id="@+id/count"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="2 أصناف"
-            android:textSize="14sp"
+            android:text="0 أصناف"
+            android:textSize="13sp"
             android:textColor="@color/on_dark_soft" />
     </LinearLayout>
+
+    <HorizontalScrollView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:scrollbars="none"
+        android:paddingStart="12dp"
+        android:paddingEnd="12dp"
+        android:paddingTop="8dp"
+        android:paddingBottom="2dp">
+
+        <LinearLayout
+            android:id="@+id/tabs"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal" />
+    </HorizontalScrollView>
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginStart="12dp"
         android:layout_marginEnd="12dp"
-        android:layout_marginTop="10dp"
+        android:layout_marginTop="4dp"
         android:orientation="vertical"
         android:background="@drawable/bg_card"
-        android:padding="12dp">
+        android:padding="10dp">
 
         <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="40dp"
+            android:layout_height="34dp"
             android:orientation="horizontal"
-            android:gravity="center_vertical"
-            android:background="@drawable/bg_field_soft"
-            android:paddingStart="12dp"
-            android:paddingEnd="12dp">
+            android:gravity="center_vertical">
 
-            <TextView style="@style/FieldLabel" android:text="الاسم" />
-
-            <TextView
-                style="@style/FieldValue"
+            <EditText
+                android:id="@+id/cust_name"
+                android:layout_width="0dp"
+                android:layout_height="34dp"
+                android:layout_weight="1"
+                android:background="@drawable/bg_field_soft"
+                android:paddingStart="10dp"
+                android:paddingEnd="10dp"
+                android:hint="اسم العميل"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                android:textColor="@color/ink"
+                android:textColorHint="@color/ink_soft"
                 android:textDirection="rtl"
-                android:text="أ. محمود السيد" />
-        </LinearLayout>
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="40dp"
-            android:layout_marginTop="8dp"
-            android:orientation="horizontal"
-            android:gravity="center_vertical"
-            android:background="@drawable/bg_field_soft"
-            android:paddingStart="12dp"
-            android:paddingEnd="12dp">
+                android:gravity="center_vertical|start"
+                android:inputType="text"
+                android:singleLine="true" />
 
-            <TextView style="@style/FieldLabel" android:text="الهاتف" />
-
-            <TextView
-                style="@style/FieldValue"
+            <EditText
+                android:id="@+id/cust_phone"
+                android:layout_width="118dp"
+                android:layout_height="34dp"
+                android:layout_marginStart="6dp"
+                android:background="@drawable/bg_field_soft"
+                android:paddingStart="10dp"
+                android:paddingEnd="10dp"
+                android:hint="الهاتف"
+                android:textSize="13sp"
+                android:textStyle="bold"
+                android:textColor="@color/ink"
+                android:textColorHint="@color/ink_soft"
                 android:textDirection="ltr"
-                android:gravity="end"
-                android:text="+20 100 123 4567" />
+                android:gravity="center_vertical|start"
+                android:inputType="phone"
+                android:singleLine="true" />
         </LinearLayout>
-        <LinearLayout
+
+        <EditText
+            android:id="@+id/cust_addr"
             android:layout_width="match_parent"
-            android:layout_height="40dp"
-            android:layout_marginTop="8dp"
-            android:orientation="horizontal"
-            android:gravity="center_vertical"
+            android:layout_height="34dp"
+            android:layout_marginTop="4dp"
             android:background="@drawable/bg_field_soft"
-            android:paddingStart="12dp"
-            android:paddingEnd="12dp">
-
-            <TextView style="@style/FieldLabel" android:text="العنوان" />
-
-            <TextView
-                style="@style/FieldValue"
-                android:textDirection="rtl"
-                android:text="شارع البحر، طنطا، الغربية" />
-        </LinearLayout>
+            android:paddingStart="10dp"
+            android:paddingEnd="10dp"
+            android:hint="العنوان"
+            android:textSize="13sp"
+            android:textColor="@color/ink"
+            android:textColorHint="@color/ink_soft"
+            android:textDirection="rtl"
+            android:gravity="center_vertical|start"
+            android:inputType="text"
+            android:singleLine="true" />
     </LinearLayout>
 
-    <LinearLayout
-        android:id="@+id/lines"
+    <ScrollView
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1"
-        android:orientation="vertical"
         android:paddingStart="12dp"
         android:paddingEnd="12dp"
-        android:paddingTop="10dp" />
+        android:paddingTop="8dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <LinearLayout
+                android:id="@+id/lines"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical" />
+
+            <TextView
+                android:id="@+id/empty"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:paddingTop="22dp"
+                android:paddingBottom="22dp"
+                android:text="لا أصناف بعد · اضغط إضافة دواء"
+                android:textSize="14sp"
+                android:textColor="@color/ink_soft" />
+        </LinearLayout>
+    </ScrollView>
 
     <TextView
+        android:id="@+id/add_line"
         android:layout_width="match_parent"
-        android:layout_height="44dp"
+        android:layout_height="42dp"
         android:layout_marginStart="12dp"
         android:layout_marginEnd="12dp"
         android:background="@drawable/btn_secondary"
@@ -135,15 +184,18 @@
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_margin="12dp"
+        android:layout_marginStart="12dp"
+        android:layout_marginEnd="12dp"
+        android:layout_marginTop="8dp"
         android:orientation="vertical"
         android:background="@drawable/bg_card"
-        android:padding="14dp">
+        android:padding="10dp">
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="horizontal">
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
 
             <TextView
                 style="@style/Label"
@@ -159,34 +211,94 @@
                 android:fontFeatureSettings="tnum"
                 android:textSize="15sp"
                 android:textColor="@color/ink" />
+
+            <TextView
+                style="@style/Label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="16dp"
+                android:text="الخصم" />
+
+            <EditText
+                android:id="@+id/discount"
+                android:layout_width="66dp"
+                android:layout_height="30dp"
+                android:layout_marginStart="6dp"
+                android:background="@drawable/bg_field_soft"
+                android:paddingStart="6dp"
+                android:paddingEnd="6dp"
+                android:hint="0.00"
+                android:textSize="13sp"
+                android:textColor="@color/ink"
+                android:textColorHint="@color/ink_soft"
+                android:fontFeatureSettings="tnum"
+                android:textDirection="ltr"
+                android:gravity="center_vertical|end"
+                android:inputType="numberDecimal"
+                android:singleLine="true" />
         </LinearLayout>
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="4dp"
-            android:orientation="horizontal">
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
 
             <TextView
                 style="@style/Label"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:text="الخصم" />
+                android:text="التوصيل" />
+
+            <EditText
+                android:id="@+id/delivery"
+                android:layout_width="66dp"
+                android:layout_height="30dp"
+                android:background="@drawable/bg_field_soft"
+                android:paddingStart="6dp"
+                android:paddingEnd="6dp"
+                android:hint="0.00"
+                android:textSize="13sp"
+                android:textColor="@color/ink"
+                android:textColorHint="@color/ink_soft"
+                android:fontFeatureSettings="tnum"
+                android:textDirection="ltr"
+                android:gravity="center_vertical|end"
+                android:inputType="numberDecimal"
+                android:singleLine="true" />
 
             <TextView
-                android:id="@+id/discount"
+                style="@style/Label"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:layout_marginStart="16dp"
+                android:text="الضريبة" />
+
+            <EditText
+                android:id="@+id/tax"
+                android:layout_width="66dp"
+                android:layout_height="30dp"
+                android:layout_marginStart="6dp"
+                android:background="@drawable/bg_field_soft"
+                android:paddingStart="6dp"
+                android:paddingEnd="6dp"
+                android:hint="0.00"
+                android:textSize="13sp"
+                android:textColor="@color/ink"
+                android:textColorHint="@color/ink_soft"
                 android:fontFeatureSettings="tnum"
-                android:textSize="15sp"
-                android:textColor="@color/ink" />
+                android:textDirection="ltr"
+                android:gravity="center_vertical|end"
+                android:inputType="numberDecimal"
+                android:singleLine="true" />
         </LinearLayout>
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="10dp"
+            android:layout_marginTop="4dp"
             android:orientation="horizontal"
             android:gravity="center_vertical">
 
@@ -204,9 +316,95 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:fontFeatureSettings="tnum"
-                android:textSize="26sp"
+                android:textSize="24sp"
                 android:textStyle="bold"
                 android:textColor="@color/brand_dark" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
+
+            <TextView
+                style="@style/Label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="مدفوع" />
+
+            <EditText
+                android:id="@+id/paid"
+                android:layout_width="66dp"
+                android:layout_height="30dp"
+                android:layout_marginStart="6dp"
+                android:background="@drawable/bg_field_soft"
+                android:paddingStart="6dp"
+                android:paddingEnd="6dp"
+                android:hint="0.00"
+                android:textSize="13sp"
+                android:textColor="@color/ink"
+                android:textColorHint="@color/ink_soft"
+                android:fontFeatureSettings="tnum"
+                android:textDirection="ltr"
+                android:gravity="center_vertical|end"
+                android:inputType="numberDecimal"
+                android:singleLine="true" />
+
+            <View
+                android:layout_width="0dp"
+                android:layout_height="1dp"
+                android:layout_weight="1" />
+
+            <TextView
+                android:id="@+id/remaining_label"
+                style="@style/Label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="6dp"
+                android:maxLines="1"
+                android:singleLine="true"
+                android:text="متبقي" />
+
+            <TextView
+                android:id="@+id/remaining"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFeatureSettings="tnum"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                android:textColor="@color/ink" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
+
+            <TextView
+                style="@style/Label"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="طريقة الدفع" />
+
+            <TextView
+                android:id="@+id/method_cash"
+                style="@style/ChipOn"
+                android:layout_width="wrap_content"
+                android:layout_height="28dp"
+                android:text="كاش" />
+
+            <TextView
+                android:id="@+id/method_credit"
+                style="@style/Chip"
+                android:layout_width="wrap_content"
+                android:layout_height="28dp"
+                android:layout_marginStart="6dp"
+                android:text="آجل" />
         </LinearLayout>
     </LinearLayout>
 
@@ -216,19 +414,22 @@
         android:orientation="horizontal"
         android:paddingStart="12dp"
         android:paddingEnd="12dp"
-        android:paddingBottom="10dp">
+        android:paddingTop="8dp"
+        android:paddingBottom="8dp">
 
         <Button
             android:id="@+id/save"
             style="@style/PrimaryButton"
             android:layout_width="0dp"
+            android:layout_height="50dp"
             android:layout_weight="1.6"
-            android:text="حفظ وطباعة" />
+            android:text="حفظ الفاتورة" />
 
         <Button
             android:id="@+id/hold"
             style="@style/GhostButton"
             android:layout_width="0dp"
+            android:layout_height="50dp"
             android:layout_weight="1"
             android:layout_marginStart="10dp"
             android:text="تعليق" />
