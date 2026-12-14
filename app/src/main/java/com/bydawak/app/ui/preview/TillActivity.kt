@@ -86,6 +86,10 @@ class TillActivity : Activity() {
         methodCash.setOnClickListener { setMethod(Bill.METHOD_CASH) }
         methodCredit.setOnClickListener { setMethod(Bill.METHOD_CREDIT) }
         findViewById<View>(R.id.add_line).setOnClickListener { pickMedicine() }
+        // The saved bills live one tap away from the bill being written.
+        billTitle.setOnClickListener {
+            startActivity(android.content.Intent(this, InvoicesActivity::class.java))
+        }
         findViewById<View>(R.id.save).setOnClickListener { saveBill() }
         findViewById<View>(R.id.hold).setOnClickListener { holdBill() }
 

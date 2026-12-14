@@ -28,6 +28,7 @@
         </activity>
         <activity android:name=".ui.preview.MedicinesActivity" android:exported="false" android:theme="@style/ScreenTheme" />
         <activity android:name=".ui.preview.InvoiceActivity" android:exported="false" android:theme="@style/ScreenTheme" />
+        <activity android:name=".ui.preview.InvoicesActivity" android:exported="false" android:theme="@style/ScreenTheme" />
         <activity android:name=".ui.preview.CustomersActivity" android:exported="false" android:theme="@style/ScreenTheme" />
         <activity android:name=".ui.preview.TenTillActivity" android:exported="false" android:theme="@style/ScreenTheme" />
         <activity android:name=".ui.preview.ReportActivity" android:exported="false" android:theme="@style/ScreenTheme" />

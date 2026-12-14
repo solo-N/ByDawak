@@ -7,12 +7,14 @@ import android.os.Looper
 import android.view.View
 import com.bydawak.app.ui.preview.CustomersActivity
 import com.bydawak.app.ui.preview.InvoiceActivity
+import com.bydawak.app.ui.preview.InvoicesActivity
 import com.bydawak.app.ui.preview.MedicinesActivity
 import com.bydawak.app.ui.preview.ReportActivity
 import com.bydawak.app.ui.preview.SettingsActivity
 import com.bydawak.app.data.Bill
 import com.bydawak.app.data.BillLine
 import com.bydawak.app.data.Bills
+import com.bydawak.app.data.Invoices
 import com.bydawak.app.data.ByDawakDb
 import com.bydawak.app.ui.preview.TillActivity
 import org.junit.Test
@@ -37,18 +39,49 @@ class PreviewRenderTest {
     @Test
     fun rendersEveryScreenAt360dp() {
         seedOneBill()
+        seedSavedBills()
         render(TillActivity::class.java, "board-1-till")
         render(MedicinesActivity::class.java, "board-2-medicines")
         render(InvoiceActivity::class.java, "board-3-invoice")
         render(CustomersActivity::class.java, "board-4-customers")
         render(ReportActivity::class.java, "board-5-report")
         render(SettingsActivity::class.java, "board-6-settings")
+        render(InvoicesActivity::class.java, "board-7-invoices")
     }
 
     /**
      * A real draft bill, written through the same repository the till uses, so the
      * board shows what the app draws from the database and not a drawing of it.
      */
+    private fun seedSavedBills() {
+        val app = org.robolectric.RuntimeEnvironment.getApplication()
+        ByDawakDb.open(app)
+        if (Invoices.list().isNotEmpty()) return
+        val now = System.currentTimeMillis()
+        val one = Bills.save(
+            (Bills.load(Bills.createDraft(now - 3L * 24 * 60 * 60 * 1000)) ?: return).copy(
+                customerName = "أ. محمود السيد",
+                customerPhone = "+20 100 123 4567",
+                deliveryCents = 2500,
+                lines = listOf(BillLine(name = "PANADOL EXTRA 24 F.C. TABS", qty = 2, unitPriceCents = 5400))
+            ),
+            Bill.STATUS_OPEN,
+            now - 3L * 24 * 60 * 60 * 1000
+        )
+        Invoices.setDueAndDelivery(one, now - 24L * 60 * 60 * 1000, Invoices.DELIVERY_PENDING)
+        Invoices.recordPayment(one, 3000, Bill.METHOD_CASH, now = now - 24L * 60 * 60 * 1000)
+        val two = Bills.save(
+            (Bills.load(Bills.createDraft(now - 9L * 24 * 60 * 60 * 1000)) ?: return).copy(
+                customerName = "أ. سامي فؤاد",
+                customerPhone = "+20 100 987 6543",
+                lines = listOf(BillLine(name = "CONCOR 5 MG 30 F.C. TABS", qty = 1, unitPriceCents = 7200))
+            ),
+            Bill.STATUS_PAID,
+            now - 9L * 24 * 60 * 60 * 1000
+        )
+        Invoices.recordPayment(two, 7200, Bill.METHOD_CASH, now = now - 9L * 24 * 60 * 60 * 1000)
+    }
+
     private fun seedOneBill() {
         val app = org.robolectric.RuntimeEnvironment.getApplication()
         ByDawakDb.open(app)
