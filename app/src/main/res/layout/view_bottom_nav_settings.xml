@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/nav"
+    android:layout_width="match_parent"
+    android:layout_height="64dp"
+    android:orientation="horizontal"
+    android:gravity="center"
+    android:background="@drawable/bg_nav">
+
+    <LinearLayout style="@style/NavItem" android:orientation="vertical">
+        <ImageView style="@style/NavIcon" android:src="@drawable/ic_nav_invoice" android:tint="@color/brand_dark" />
+        <TextView style="@style/NavLabel" android:text="الفاتورة" android:textColor="@color/brand_dark" />
+    </LinearLayout>
+    <LinearLayout style="@style/NavItem" android:orientation="vertical">
+        <ImageView style="@style/NavIcon" android:src="@drawable/ic_nav_medicines" android:tint="@color/ink_soft" />
+        <TextView style="@style/NavLabel" android:text="الأدوية" android:textColor="@color/ink_soft" />
+    </LinearLayout>
+    <LinearLayout style="@style/NavItem" android:orientation="vertical">
+        <ImageView style="@style/NavIcon" android:src="@drawable/ic_nav_customers" android:tint="@color/ink_soft" />
+        <TextView style="@style/NavLabel" android:text="العملاء" android:textColor="@color/ink_soft" />
+    </LinearLayout>
+    <LinearLayout style="@style/NavItem" android:orientation="vertical">
+        <ImageView style="@style/NavIcon" android:src="@drawable/ic_nav_reports" android:tint="@color/ink_soft" />
+        <TextView style="@style/NavLabel" android:text="التقارير" android:textColor="@color/ink_soft" />
+    </LinearLayout>
+    <LinearLayout style="@style/NavItem" android:orientation="vertical">
+        <ImageView style="@style/NavIcon" android:src="@drawable/ic_nav_settings" android:tint="@color/ink_soft" />
+        <TextView style="@style/NavLabel" android:text="الإعدادات" android:textColor="@color/ink_soft" />
+    </LinearLayout>
+</LinearLayout>

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Sampled from the ali Play listing screenshots; see PROV in the delivery report. -->
+    <color name="cream">#EFF2F7</color>
+    <color name="card">#FFFFFF</color>
+    <color name="ink">#000000</color>
+    <color name="ink_soft">#A0A4A7</color>
+    <color name="brand_dark">#D3031B</color>
+    <color name="brand_icon">#037CFF</color>
+    <color name="surface_tint">#F5F5F5</color>
+    <color name="tint_blue">#DCEBFB</color>
+    <color name="tint_pink">#FFD3F1</color>
+    <color name="tint_amber">#FEE6D0</color>
+    <color name="tint_green">#DCF5DC</color>
+    <color name="brand_dark_press">#A80215</color>
+    <color name="surface_tint_press">#E4E4E4</color>
+    <color name="hairline">#EFF2F7</color>
+    <color name="card_inner">#F5F5F5</color>
+    <color name="tint_purple">#FFD3F1</color>
+    <color name="on_dark">#000000</color>
+    <color name="on_dark_soft">#A0A4A7</color>
+    <color name="on_primary">#FFFFFF</color>
+    <color name="green">#12A05C</color>
+    <color name="red">#E5484D</color>
+    <color name="orange">#F08A24</color>
+    <color name="amber">#8A5A00</color>
+    <color name="amber_bg">#FEEBD8</color>
+</resources>

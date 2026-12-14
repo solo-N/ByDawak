@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="tap">56dp</dimen>
+    <dimen name="tap_min">48dp</dimen>
+    <dimen name="pad">16dp</dimen>
+    <dimen name="gap">12dp</dimen>
+    <dimen name="row">68dp</dimen>
+    <dimen name="radius_l">20dp</dimen>
+    <dimen name="radius_m">16dp</dimen>
+    <dimen name="radius_s">8dp</dimen>
+    <dimen name="card_pad">14dp</dimen>
+    <dimen name="card_gap">10dp</dimen>
+</resources>

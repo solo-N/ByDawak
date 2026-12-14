@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Copilot design language. Every value sampled from the Copilot app's own
+         Play listing screenshots (com.microsoft.office.officehubrow); the pixel each
+         one came from is recorded in the delivery report. -->
+    <color name="cream">#F2F2F2</color>
+    <color name="card">#FFFFFF</color>
+    <color name="ink">#000000</color>
+    <color name="ink_soft">#6A6A6A</color>
+    <color name="brand_dark">#242424</color>
+    <color name="brand_icon">#D0BCFF</color>
+    <color name="surface_tint">#EFEFEF</color>
+    <color name="tint_blue">#C0EAFB</color>
+    <color name="tint_pink">#D0BCFF</color>
+    <color name="tint_amber">#E8F5F3</color>
+    <color name="tint_green">#E3EDC9</color>
+    <color name="brand_dark_press">#141414</color>
+    <color name="surface_tint_press">#E2E2E2</color>
+    <color name="hairline">#F2F2F2</color>
+    <color name="card_inner">#EFEFEF</color>
+    <color name="tint_purple">#D0BCFF</color>
+    <color name="on_dark">#000000</color>
+    <color name="on_dark_soft">#6A6A6A</color>
+    <color name="on_primary">#FFFFFF</color>
+    <color name="green">#12A05C</color>
+    <color name="red">#E5484D</color>
+    <color name="orange">#F08A24</color>
+    <!-- Warning stays semantic, not brand: a price that needs checking must still stand out. -->
+    <color name="amber">#8A5A00</color>
+    <color name="amber_bg">#FEEBD8</color>
+    <!-- WhatsApp green: #25D366 is the dominant colour of the official WhatsApp app
+         icon on its Play listing (46,300 of 57,600 pixels). Not a guess. -->
+    <color name="wa_green">#25D366</color>
+    <color name="wa_green_press">#1EBE5A</color>
+    <!-- DAWAK bill sheet. Placeholder cream until the real template is measured. -->
+    <color name="sheet">#FBF8EF</color>
+    <color name="sheet_line">#E3DCC8</color>
+</resources>

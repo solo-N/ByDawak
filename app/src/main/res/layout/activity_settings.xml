@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/cream">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:background="@drawable/bg_header"
+        android:paddingStart="18dp"
+        android:paddingEnd="18dp"
+        android:paddingTop="16dp"
+        android:paddingBottom="16dp">
+
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="الإعدادات" android:textSize="22sp" android:textStyle="bold" android:textColor="@color/ink" />
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="3dp" android:text="صيدلية دواء · فرع طنطا" android:textSize="13sp" android:textColor="@color/ink_soft" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:layout_marginStart="14dp"
+        android:layout_marginEnd="14dp"
+        android:layout_marginTop="12dp"
+        android:background="@drawable/bg_card"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp"
+        android:paddingTop="14dp"
+        android:paddingBottom="6dp">
+
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="الفاتورة" android:textSize="12sp" android:textStyle="bold" android:textColor="@color/brand_dark" />
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="44dp" android:orientation="horizontal" android:gravity="center_vertical">
+            <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="بادئة رقم الفاتورة" android:textSize="15sp" android:textColor="@color/ink" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="INV-1042" android:textSize="14sp" android:fontFeatureSettings="tnum" android:textColor="@color/ink_soft" />
+        </LinearLayout>
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="44dp" android:orientation="horizontal" android:gravity="center_vertical">
+            <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="الضريبة (تغليف وطباعة)" android:textSize="15sp" android:textColor="@color/ink" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="5.00 ج.م" android:textSize="14sp" android:fontFeatureSettings="tnum" android:textColor="@color/ink_soft" />
+        </LinearLayout>
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="44dp" android:orientation="horizontal" android:gravity="center_vertical">
+            <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="طباعة تلقائية بعد الحفظ" android:textSize="15sp" android:textColor="@color/ink" />
+            <View android:layout_width="44dp" android:layout_height="26dp" android:background="@drawable/bg_switch_off" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:layout_marginStart="14dp"
+        android:layout_marginEnd="14dp"
+        android:layout_marginTop="10dp"
+        android:background="@drawable/bg_card"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp"
+        android:paddingTop="14dp"
+        android:paddingBottom="6dp">
+
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="النسخة الاحتياطية" android:textSize="12sp" android:textStyle="bold" android:textColor="@color/brand_dark" />
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="44dp" android:orientation="horizontal" android:gravity="center_vertical">
+            <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="نسخة تلقائية كل يوم" android:textSize="15sp" android:textColor="@color/ink" />
+            <View android:layout_width="44dp" android:layout_height="26dp" android:background="@drawable/bg_switch_on" />
+        </LinearLayout>
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="44dp" android:orientation="horizontal" android:gravity="center_vertical">
+            <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="آخر نسخة" android:textSize="15sp" android:textColor="@color/ink" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="اليوم 7:31 م · 14 نسخة" android:textSize="13sp" android:fontFeatureSettings="tnum" android:textColor="@color/green" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:layout_marginStart="14dp"
+        android:layout_marginEnd="14dp"
+        android:layout_marginTop="10dp"
+        android:background="@drawable/bg_card"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp"
+        android:paddingTop="14dp"
+        android:paddingBottom="6dp">
+
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="العرض" android:textSize="12sp" android:textStyle="bold" android:textColor="@color/brand_dark" />
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="44dp" android:orientation="horizontal" android:gravity="center_vertical">
+            <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="أرقام غربية (123)" android:textSize="15sp" android:textColor="@color/ink" />
+            <View android:layout_width="44dp" android:layout_height="26dp" android:background="@drawable/bg_switch_on" />
+        </LinearLayout>
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="44dp" android:orientation="horizontal" android:gravity="center_vertical">
+            <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="أسماء الأدوية بالإنجليزية" android:textSize="15sp" android:textColor="@color/ink" />
+            <View android:layout_width="44dp" android:layout_height="26dp" android:background="@drawable/bg_switch_on" />
+        </LinearLayout>
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="44dp" android:orientation="horizontal" android:gravity="center_vertical">
+            <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="تنبيه السعر غير المحدد" android:textSize="15sp" android:textColor="@color/ink" />
+            <View android:layout_width="44dp" android:layout_height="26dp" android:background="@drawable/bg_switch_on" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <View android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:paddingBottom="10dp"
+        android:text="ByDawak 1.1.0 · Android 7+"
+        android:textSize="12sp"
+        android:fontFeatureSettings="tnum"
+        android:textColor="@color/ink_soft" />
+
+    <include layout="@layout/view_bottom_nav_settings" />
+</LinearLayout>

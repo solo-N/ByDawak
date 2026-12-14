@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape android:shape="rectangle">
+            <size android:width="44dp" android:height="26dp" />
+            <corners android:radius="13dp" />
+            <solid android:color="@color/brand_dark" />
+        </shape>
+    </item>
+    <item android:gravity="left|center_vertical" android:left="4dp">
+        <shape android:shape="oval">
+            <size android:width="18dp" android:height="18dp" />
+            <solid android:color="@color/card" />
+        </shape>
+    </item>
+</layer-list>

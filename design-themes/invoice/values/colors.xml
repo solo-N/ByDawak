@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Sampled from the invoice.invoicemaker.simple Play listing screenshots.
+         Each value and the pixel it came from is recorded in the delivery report. -->
+    <color name="ink">#000000</color>
+    <color name="ink_soft">#86898F</color>
+    <color name="brand_dark">#0A77FD</color>
+    <color name="brand_dark_press">#075FCC</color>
+    <color name="brand_icon">#0A77FD</color>
+    <color name="surface_tint">#EBF1FA</color>
+    <color name="surface_tint_press">#DCE6F5</color>
+    <color name="cream">#E9F3F8</color>
+    <color name="card">#FFFFFF</color>
+    <color name="hairline">#E3ECF5</color>
+    <color name="on_dark">#000000</color>
+    <color name="on_dark_soft">#86898F</color>
+    <color name="tint_blue">#D6E9F9</color>
+    <color name="tint_pink">#FDD7DD</color>
+    <color name="tint_amber">#FEEBD8</color>
+    <color name="tint_green">#D9F5E6</color>
+    <color name="tint_purple">#EDE4FB</color>
+    <color name="green">#12A05C</color>
+    <color name="red">#E5484D</color>
+    <color name="orange">#F08A24</color>
+    <!-- Warning stays semantic, not brand: a price that needs checking must still stand out. -->
+    <color name="amber">#8A5A00</color>
+    <color name="amber_bg">#FEEBD8</color>
+</resources>

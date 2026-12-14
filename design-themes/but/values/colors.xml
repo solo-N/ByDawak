@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Sampled from the but Play listing screenshots; see PROV in the delivery report. -->
+    <color name="cream">#F5F5F5</color>
+    <color name="card">#FDFAF1</color>
+    <color name="ink">#232220</color>
+    <color name="ink_soft">#72716D</color>
+    <color name="brand_dark">#232220</color>
+    <color name="brand_icon">#203C2D</color>
+    <color name="surface_tint">#FFFFFF</color>
+    <color name="tint_blue">#D6E6F5</color>
+    <color name="tint_pink">#F5E3DC</color>
+    <color name="tint_amber">#FAF4E8</color>
+    <color name="tint_green">#E9F7C2</color>
+    <color name="brand_dark_press">#000000</color>
+    <color name="surface_tint_press">#EAEAEA</color>
+    <color name="hairline">#F5F5F5</color>
+    <color name="card_inner">#FFFFFF</color>
+    <color name="tint_purple">#F5E3DC</color>
+    <color name="on_dark">#232220</color>
+    <color name="on_dark_soft">#72716D</color>
+    <color name="on_primary">#FFFFFF</color>
+    <color name="green">#12A05C</color>
+    <color name="red">#E5484D</color>
+    <color name="orange">#F08A24</color>
+    <color name="amber">#8A5A00</color>
+    <color name="amber_bg">#FEEBD8</color>
+</resources>

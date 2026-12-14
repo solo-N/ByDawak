@@ -1,0 +1,114 @@
+name: Build signed APK
+
+# Manual runs, and a tag like v0.1.0. Nothing runs on an ordinary push, so the
+# repository stays quiet until a build is actually wanted.
+on:
+  workflow_dispatch:
+  push:
+    tags: ['v*']
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: android-actions/setup-android@v3
+      - name: Install the SDK this app compiles against
+        run: sdkmanager "platforms;android-34" "build-tools;34.0.0"
+
+      # The signing key is kept as 29 secrets, not one, because the vault that holds it
+      # hands out at most 128 characters at a time. Each piece is one secret, joined here
+      # in order. Do not "tidy" this into a single secret: the key cannot be stored that
+      # way, and signing breaks silently if the order or the count changes.
+      # 29 pieces is a 2048-bit key in PKCS12. A 4096-bit key needs 46 pieces, so the
+      # workflow has to change with the key, not the other way round.
+      - name: Put the signing key where Gradle expects it
+        env:
+          K01: ${{ secrets.BYDAWAK_KEYSTORE_PIECE_01 }}
+          K02: ${{ secrets.BYDAWAK_KEYSTORE_PIECE_02 }}
+          K03: ${{ secrets.BYDAWAK_KEYSTORE_PIECE_03 }}
+          K04: ${{ secrets.BYDAWAK_KEYSTORE_PIECE_04 }}
+          K05: ${{ secrets.BYDAWAK_KEYSTORE_PIECE_05 }}
+          K06: ${{ secrets.BYDAWAK_KEYSTORE_PIECE_06 }}
+          K07: ${{ secrets.BYDAWAK_KEYSTORE_PIECE_07 }}
+          K08: ${{ secrets.BYDAWAK_KEYSTORE_PIECE_08 }}
+          K09: ${{ secrets.BYDAWAK_KEYSTORE_PIECE_09 }}
+          K10: ${{ secrets.BYDAWAK_KEYSTORE_PIECE_10 }}
+          K11: ${{ secrets.BYDAWAK_KEYSTORE_PIECE_11 }}
+          K12: ${{ secrets.BYDAWAK_KEYSTORE_PIECE_12 }}
+          K13: ${{ secrets.BYDAWAK_KEYSTORE_PIECE_13 }}
+          K14: ${{ secrets.BYDAWAK_KEYSTORE_PIECE_14 }}
+          K15: ${{ secrets.BYDAWAK_KEYSTORE_PIECE_15 }}
+          K16: ${{ secrets.BYDAWAK_KEYSTORE_PIECE_16 }}
+          K17: ${{ secrets.BYDAWAK_KEYSTORE_PIECE_17 }}
+          K18: ${{ secrets.BYDAWAK_KEYSTORE_PIECE_18 }}
+          K19: ${{ secrets.BYDAWAK_KEYSTORE_PIECE_19 }}
+          K20: ${{ secrets.BYDAWAK_KEYSTORE_PIECE_20 }}
+          K21: ${{ secrets.BYDAWAK_KEYSTORE_PIECE_21 }}
+          K22: ${{ secrets.BYDAWAK_KEYSTORE_PIECE_22 }}
+          K23: ${{ secrets.BYDAWAK_KEYSTORE_PIECE_23 }}
+          K24: ${{ secrets.BYDAWAK_KEYSTORE_PIECE_24 }}
+          K25: ${{ secrets.BYDAWAK_KEYSTORE_PIECE_25 }}
+          K26: ${{ secrets.BYDAWAK_KEYSTORE_PIECE_26 }}
+          K27: ${{ secrets.BYDAWAK_KEYSTORE_PIECE_27 }}
+          K28: ${{ secrets.BYDAWAK_KEYSTORE_PIECE_28 }}
+          K29: ${{ secrets.BYDAWAK_KEYSTORE_PIECE_29 }}
+        run: |
+          set -euo pipefail
+          install -d "$RUNNER_TEMP/keys"
+          key="$RUNNER_TEMP/keys/bydawak.p12"
+          printf '%s' "$K01""$K02""$K03""$K04""$K05""$K06""$K07""$K08""$K09""$K10""$K11""$K12""$K13""$K14""$K15""$K16""$K17""$K18""$K19""$K20""$K21""$K22""$K23""$K24""$K25""$K26""$K27""$K28""$K29" | base64 -d > "$key"
+          chmod 600 "$key"
+          echo "keystore bytes: $(wc -c < "$key")  sha256: $(sha256sum "$key" | cut -c1-16)"
+          # A missing, repeated or out-of-order piece shows up here as a key that is not a
+          # keystore at all, which is the only thing that can go wrong with the join.
+          keytool -list -keystore "$key" -storepass "${{ secrets.BYDAWAK_KEYSTORE_PASSWORD }}" >/dev/null || {
+            echo "the assembled file is not a readable keystore: a piece is missing, repeated or out of order"; exit 1; }
+          cat > signing.properties <<EOF
+          storeFile=$key
+          storePassword=${{ secrets.BYDAWAK_KEYSTORE_PASSWORD }}
+          keyPassword=${{ secrets.BYDAWAK_KEY_PASSWORD }}
+          keyAlias=${{ secrets.BYDAWAK_KEY_ALIAS }}
+          EOF
+          chmod 600 signing.properties
+
+      - name: Build
+        run: ./gradlew :app:assembleRelease --no-daemon
+
+      - name: Check the APK is signed, then name it after its version
+        id: apk
+        run: |
+          set -euo pipefail
+          apk=app/build/outputs/apk/release/app-release.apk
+          "$ANDROID_HOME/build-tools/34.0.0/apksigner" verify --print-certs "$apk" | head -4
+          version=$(grep -m1 'versionName' app/build.gradle.kts | sed 's/.*versionName *= *"//; s/".*//')
+          name="ByDawak-${version}-universal.apk"
+          cp "$apk" "$RUNNER_TEMP/$name"
+          echo "name=$name" >> "$GITHUB_OUTPUT"
+          echo "path=$RUNNER_TEMP/$name" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ steps.apk.outputs.name }}
+          path: ${{ steps.apk.outputs.path }}
+
+      - name: Attach it to the release when a tag started the run
+        if: startsWith(github.ref, 'refs/tags/')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1 || \
+            gh release create "$GITHUB_REF_NAME" --title "$GITHUB_REF_NAME" --notes "ByDawak build"
+          gh release upload "$GITHUB_REF_NAME" "${{ steps.apk.outputs.name }}" --clobber
+
+      - name: Take the key back out
+        if: always()
+        run: |
+          rm -f signing.properties
+          rm -rf "$RUNNER_TEMP/keys"
