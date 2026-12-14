@@ -150,6 +150,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:paddingBottom="6dp"
+            android:gravity="bottom"
             android:orientation="vertical">
 
             <LinearLayout
@@ -168,8 +169,7 @@
                 android:text="لا أصناف بعد · اضغط إضافة دواء"
                 android:textSize="14sp"
                 android:textColor="@color/ink_soft" />
-        </LinearLayout>
-    </ScrollView>
+
 
     <TextView
         android:id="@+id/add_line"
@@ -247,7 +247,7 @@
                 android:background="@drawable/bg_field_soft"
                 android:paddingStart="5dp"
                 android:paddingEnd="5dp"
-                android:hint="0"
+                android:hint="0.00"
                 android:textSize="12sp"
                 android:textColor="@color/ink"
                 android:textColorHint="@color/ink_soft"
@@ -272,7 +272,7 @@
                 android:background="@drawable/bg_field_soft"
                 android:paddingStart="5dp"
                 android:paddingEnd="5dp"
-                android:hint="0"
+                android:hint="0.00"
                 android:textSize="12sp"
                 android:textColor="@color/ink"
                 android:textColorHint="@color/ink_soft"
@@ -297,7 +297,7 @@
                 android:background="@drawable/bg_field_soft"
                 android:paddingStart="5dp"
                 android:paddingEnd="5dp"
-                android:hint="0"
+                android:hint="0.00"
                 android:textSize="12sp"
                 android:textColor="@color/ink"
                 android:textColorHint="@color/ink_soft"
@@ -355,7 +355,7 @@
                 android:background="@drawable/bg_field_soft"
                 android:paddingStart="5dp"
                 android:paddingEnd="5dp"
-                android:hint="0"
+                android:hint="0.00"
                 android:textSize="12sp"
                 android:textColor="@color/ink"
                 android:textColorHint="@color/ink_soft"
@@ -376,14 +376,19 @@
 
             <TextView
                 android:id="@+id/remaining"
-                android:layout_width="0dp"
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_weight="1"
                 android:layout_marginStart="4dp"
                 android:fontFeatureSettings="tnum"
-                android:textSize="14sp"
+                android:maxLines="1"
+                android:textSize="13sp"
                 android:textStyle="bold"
                 android:textColor="@color/ink" />
+
+            <View
+                android:layout_width="0dp"
+                android:layout_height="1dp"
+                android:layout_weight="1" />
 
             <TextView
                 android:id="@+id/method_cash"
@@ -411,8 +416,8 @@
                 android:text="آجل" />
         </LinearLayout>
     </LinearLayout>
-
-    <LinearLayout
+        </LinearLayout>
+    </ScrollView>    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="horizontal"
